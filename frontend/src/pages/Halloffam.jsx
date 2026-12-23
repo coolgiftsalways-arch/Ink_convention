@@ -8,10 +8,7 @@ import {
   Users,
   Award,
 } from "lucide-react";
-
-const API_URL = (
-  import.meta.env.VITE_API_URL || "https://api.inkconvention.com"
-).replace(/\/$/, "");
+import { API_URL } from "../config/api";
 
 const HALL_PAGE_SIZE = 20;
 const HALL_AUTO_ROTATE_MS = 4000;

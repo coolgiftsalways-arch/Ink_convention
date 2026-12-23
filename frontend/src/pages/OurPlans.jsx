@@ -14,12 +14,7 @@ import {
 import "../Style/OurPlans.css";
 import "../Style/OurPlansVideo.css";
 import tattooHandVideo from "../assets/Event/tattoo-hand.mp4";
-
-const API_URL = import.meta.env.DEV
-  ? ""
-  : String(import.meta.env.VITE_API_URL || "https://api.inkconvention.com")
-      .trim()
-      .replace(/\/$/, "");
+import { API_URL } from "../config/api";
 
 const PLANS = [
   { id: "quarterly", title: "3 Months", months: 3, price: 1999, customers: 2 },

@@ -14,16 +14,7 @@ import {
 } from "lucide-react";
 
 import { useEffect, useState } from "react";
-
-/* =========================================================
-   API BASE
-========================================================= */
-
-const API_URL = import.meta.env.DEV
-  ? ""
-  : String(import.meta.env.VITE_API_URL || "https://api.inkconvention.com")
-      .trim()
-      .replace(/\/$/, "");
+import { API_URL } from "../config/api";
 
 /* =========================================================
    HELPERS

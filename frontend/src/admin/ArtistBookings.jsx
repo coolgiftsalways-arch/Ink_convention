@@ -18,18 +18,9 @@ import {
 } from "lucide-react";
 
 import AdminSidebar from "./AdminSidebar";
+import { API_URL } from "../config/api";
 
 export default function ArtistBookings() {
-  /* =========================================================
-     API
-  ========================================================= */
-
-  const API_URL = import.meta.env.DEV
-    ? ""
-    : String(import.meta.env.VITE_API_URL || "https://api.inkconvention.com")
-        .trim()
-        .replace(/\/$/, "");
-
   /* =========================================================
      STATES
   ========================================================= */
@@ -110,7 +101,7 @@ export default function ArtistBookings() {
     } finally {
       setLoading(false);
     }
-  }, [API_URL]);
+  }, []);
 
   /* =========================================================
      LOAD BOOKINGS

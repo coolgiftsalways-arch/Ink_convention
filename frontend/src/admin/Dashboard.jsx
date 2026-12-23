@@ -24,16 +24,11 @@ import { Link } from "react-router-dom";
 
 import "../Style/AdminClients.css";
 import AdminSidebar from "./AdminSidebar";
+import { API_URL } from "../config/api";
 
 // =====================================================
 // API URL
 // =====================================================
-
-const API_URL = import.meta.env.DEV
-  ? ""
-  : String(import.meta.env.VITE_API_URL || "https://api.inkconvention.com")
-      .trim()
-      .replace(/\/$/, "");
 
 const apiFetch = async (path, options = {}) => {
   const controller = new AbortController();
@@ -403,7 +398,7 @@ function Dashboard() {
         setLoginError("The API server took too long to respond.");
       } else if (error instanceof TypeError) {
         setLoginError(
-          "Cannot connect to https://api.inkconvention.com. Check that your live backend is running and CORS allows this frontend.",
+          "Cannot connect to the server. Check that the backend is running.",
         );
       } else {
         setLoginError(error.message || "Unable to connect to server.");

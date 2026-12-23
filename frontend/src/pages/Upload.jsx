@@ -10,6 +10,7 @@ import {
 import { Link } from "react-router-dom";
 import "../Style/Home.css";
 import competitionPackageBg from "../assets/competition-package-bg.png";
+import { API_URL } from "../config/api";
 
 const CATEGORIES = [
   "Black & Grey",
@@ -344,10 +345,8 @@ function Upload() {
         data.append("videos", video);
       });
 
-      const apiUrl = import.meta.env.VITE_API_URL || "";
-
       const response = await fetch(
-        `${apiUrl}/api/competitions`,
+        `${API_URL}/api/competitions`,
 
         {
           method: "POST",

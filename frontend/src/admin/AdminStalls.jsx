@@ -14,16 +14,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import AdminSidebar from "./AdminSidebar";
-
-// =====================================================
-// API
-// =====================================================
-
-const API_URL = import.meta.env.DEV
-  ? ""
-  : String(import.meta.env.VITE_API_URL || "https://api.inkconvention.com")
-      .trim()
-      .replace(/\/$/, "");
+import { API_URL } from "../config/api";
 
 // =====================================================
 // STATUS
@@ -688,7 +679,7 @@ export default function AdminStalls() {
               <p className="text-[9px] font-mono text-gray-700">API</p>
 
               <p className="mt-1 text-[10px] font-mono text-purple-400 break-all">
-                {API_URL || "VITE PROXY"}/api/stall-bookings
+                {API_URL}/api/stall-bookings
               </p>
             </div>
           </section>
@@ -875,7 +866,7 @@ export default function AdminStalls() {
               <p className="mt-2 text-xs text-red-300">{error}</p>
 
               <p className="mt-3 text-[10px] text-gray-500">
-                Make sure your backend is running on {API_URL}
+                Make sure your backend is running.
               </p>
             </section>
           )}

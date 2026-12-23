@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight, MapPin, Sparkles } from "lucide-react";
+import sponsorHero from "../assets/sponsor-hero.png";
 
 /* =========================================================
    SPONSOR DATA
@@ -168,7 +169,7 @@ export default function Sponsors() {
         {/* HERO IMAGE */}
 
         <img
-          src="/images/sponsor-hero.png"
+          src={sponsorHero}
           alt="Ink Convention Sponsors"
           className="
             absolute

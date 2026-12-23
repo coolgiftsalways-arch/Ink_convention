@@ -14,13 +14,19 @@ try {
 // ENV
 // =====================================================
 
-require("dotenv").config();
+// Load backend/.env no matter which folder the server is started from.
+
+require("dotenv").config({
+  path: require("path").join(__dirname, ".env"),
+});
 
 // =====================================================
 // IMPORTS
 // =====================================================
 
 const express = require("express");
+
+const compression = require("compression");
 
 const mongoose = require("mongoose");
 
@@ -79,6 +85,45 @@ const PORT = process.env.PORT || 5000;
 // Hostinger / nginx / reverse proxy support
 
 app.set("trust proxy", 1);
+
+app.use(compression());
+
+// =====================================================
+// REACT BUILD (frontend/dist)
+//
+// Static files are served before the request logger below.
+// Page routes (/artists, /admin/login, ...) are handled by the
+// React fallback near the end of this file.
+// =====================================================
+
+const frontendDir = path.join(__dirname, "..", "frontend", "dist");
+
+const frontendIndex = path.join(frontendDir, "index.html");
+
+// Vite puts a content hash in these names, so they can be cached forever.
+
+app.use(
+  "/assets",
+
+  express.static(path.join(frontendDir, "assets"), {
+    immutable: true,
+
+    maxAge: "1y",
+  }),
+);
+
+app.use(
+  express.static(frontendDir, {
+    // index.html is sent by the React fallback.
+
+    index: false,
+
+    // public/hall-of-fame/ is a folder AND /hall-of-fame is a page.
+    // Without this, Express would redirect the page to the folder.
+
+    redirect: false,
+  }),
+);
 
 // =====================================================
 // CORS
@@ -401,24 +446,6 @@ if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
 } else {
   console.log("⚠️ EMAIL_USER / EMAIL_PASS not configured");
 }
-
-// =====================================================
-// ROOT ROUTE
-// =====================================================
-
-app.get(
-  "/",
-
-  (req, res) => {
-    return res.status(200).json({
-      success: true,
-
-      message: "Ink Convention API running",
-
-      timestamp: new Date().toISOString(),
-    });
-  },
-);
 
 // =====================================================
 // HEALTH ROUTE
@@ -1227,6 +1254,45 @@ app.use(
 );
 
 // =====================================================
+// REACT FALLBACK
+// KEEP AFTER THE API 404
+// Sends index.html for page URLs so refresh / direct links work.
+// =====================================================
+
+app.use((req, res, next) => {
+  const isPageRequest = req.method === "GET" || req.method === "HEAD";
+
+  // A missing file (/uploads/x.jpg, /assets/old.js) must be a real 404,
+  // not the HTML page.
+
+  const isFileRequest =
+    req.path.startsWith("/uploads/") || path.extname(req.path) !== "";
+
+  if (!isPageRequest || isFileRequest) {
+    return res.status(404).json({
+      success: false,
+
+      message: "Not found.",
+    });
+  }
+
+  if (!fs.existsSync(frontendIndex)) {
+    return res
+      .status(503)
+      .type("text")
+      .send("Frontend build not found. Run: npm run build");
+  }
+
+  // Always revalidate, so visitors get the new build after a deploy.
+
+  res.setHeader("Cache-Control", "no-cache");
+
+  return res.sendFile(frontendIndex, (error) => {
+    if (error) next(error);
+  });
+});
+
+// =====================================================
 // GLOBAL ERROR HANDLER
 // =====================================================
 
@@ -1268,7 +1334,7 @@ app.listen(
 
     console.log(`🚀 Server running on port ${PORT}`);
 
-    console.log(`🌐 Local API: http://localhost:${PORT}`);
+    console.log(`🌐 Website + API: http://localhost:${PORT}`);
 
     console.log(`❤️ Health: http://localhost:${PORT}/api/health`);
 

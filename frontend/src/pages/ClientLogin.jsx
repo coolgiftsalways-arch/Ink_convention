@@ -15,6 +15,7 @@ import {
   User,
   Users,
 } from "lucide-react";
+import { API_URL } from "../config/api";
 
 const STALL_PACKAGES = {
   1: {
@@ -51,19 +52,6 @@ export default function StallBooking() {
   const [error, setError] = useState("");
   const [bookingId, setBookingId] = useState("");
   const successRef = useRef(null);
-
-  /*
-    IMPORTANT:
-    Use the same API origin/session setup as Enter.jsx.
-
-    In development the Vite proxy can handle /api requests.
-    In production VITE_API_URL (or the production API URL) is used.
-  */
-  const API_URL = import.meta.env.DEV
-    ? ""
-    : String(import.meta.env.VITE_API_URL || "https://api.inkconvention.com")
-        .trim()
-        .replace(/\/$/, "");
 
   const [verifiedProfile, setVerifiedProfile] = useState(null);
   const [profileLoading, setProfileLoading] = useState(true);
@@ -170,7 +158,7 @@ export default function StallBooking() {
     return () => {
       cancelled = true;
     };
-  }, [API_URL]);
+  }, []);
   /* =========================================================
      RETURN TO VERIFIED PROFILE AFTER SUCCESS
   ========================================================= */

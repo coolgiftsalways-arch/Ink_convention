@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import gsap from "gsap";
 import "../Style/ArtistsLight.css";
+import { API_URL } from "../config/api";
 
 /* =========================================================
    SETTINGS
@@ -769,13 +770,7 @@ function getUpdatedCounterData() {
 ========================================================= */
 
 function getApiBase() {
-  if (import.meta.env.DEV) {
-    return "";
-  }
-
-  return String(import.meta.env.VITE_API_URL || "https://api.inkconvention.com")
-    .trim()
-    .replace(/\/$/, "");
+  return API_URL;
 }
 
 /* =========================================================

@@ -18,6 +18,7 @@ import {
   UtensilsCrossed,
   X,
 } from "lucide-react";
+import { API_URL } from "../config/api";
 
 /* ===============================================================
    INKCONVENTION — GET ENTRY PASS (ONE FILE ONLY)
@@ -34,12 +35,6 @@ import {
    passType and the two pricing rules. The frontend cannot
    enforce payment amounts or ensure passType is saved.
    =============================================================== */
-
-const API_URL = import.meta.env.DEV
-  ? "http://localhost:5000"
-  : String(import.meta.env.VITE_API_URL || "https://api.inkconvention.com")
-      .trim()
-      .replace(/\/$/, "");
 
 const EVENTS = [
   {

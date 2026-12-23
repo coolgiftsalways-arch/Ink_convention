@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { API_URL } from "../config/api";
 
 /*
   =========================================================
@@ -20,12 +21,6 @@ import { useEffect } from "react";
 
 const ARTIST_CACHE_KEY = "inkConventionArtistsPageCacheV2";
 const CITY_FILTER_CACHE_KEY = "inkConventionArtistCitiesV1";
-
-const API_URL = import.meta.env.DEV
-  ? ""
-  : String(import.meta.env.VITE_API_URL || "https://api.inkconvention.com")
-      .trim()
-      .replace(/\/$/, "");
 
 function getPageOneCacheKey() {
   return ["page", 0, "city", "ALL", "search", ""].join(":");

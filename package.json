@@ -2,16 +2,11 @@
   "name": "ink-convention",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "build": "npm --prefix frontend run build"
-  },
-  "dependencies": {
-    "exceljs": "^4.4.0",
-    "react-simple-maps": "^5.0.5"
-  },
-  "overrides": {
-    "exceljs": {
-      "uuid": "11.1.1"
-    }
+    "build": "npm --prefix backend ci --omit=dev && npm --prefix frontend ci --include=dev && npm --prefix frontend run build",
+    "start": "node backend/server.js"
   }
 }

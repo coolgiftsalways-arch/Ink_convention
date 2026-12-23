@@ -21,16 +21,7 @@ import {
 } from "../utils/msg91Otp";
 
 import { TATTOO_CATEGORIES } from "../data/tattooCategories";
-
-/* =========================================================
-   API URL
-========================================================= */
-
-const API_URL = import.meta.env.DEV
-  ? ""
-  : String(import.meta.env.VITE_API_URL || "https://api.inkconvention.com")
-      .trim()
-      .replace(/\/$/, "");
+import { API_URL } from "../config/api";
 
 const MAX_PORTFOLIO_IMAGES = 10;
 

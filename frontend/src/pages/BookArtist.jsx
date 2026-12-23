@@ -24,6 +24,7 @@ import {
   X,
   ShieldCheck,
 } from "lucide-react";
+import { API_URL } from "../config/api";
 
 /* =========================================================
    BOOK ARTIST
@@ -101,14 +102,6 @@ export default function BookArtist() {
   const [showConsentPopup, setShowConsentPopup] = React.useState(false);
 
   const [consentAccepted, setConsentAccepted] = React.useState(false);
-
-  /* =======================================================
-     API
-  ======================================================= */
-
-  const API_URL = (
-    import.meta.env.VITE_API_URL || "http://localhost:5000"
-  ).replace(/\/$/, "");
 
   /* =======================================================
      HANDLE FORM CHANGE
